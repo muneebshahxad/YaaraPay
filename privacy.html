@@ -3,33 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - YaaraPay | Stream Donation Alerts for Pakistani Creators</title>
-    <meta name="description" content="YaaraPay privacy policy. YaaraPay turns JazzCash, Easypaisa, SadaPay, NayaPay and Pakistani bank payment notifications into live StreamElements stream donation alerts. Only the amount and sender are used, and alert history stays on your device.">
+    <title>Privacy Policy - YaaraPay</title>
     <style>
         body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 0 auto; padding: 40px 20px; }
         h1 { color: #6200EE; border-bottom: 2px solid #6200EE; padding-bottom: 10px; }
         h2 { color: #333; margin-top: 30px; border-bottom: 1px solid #eee; padding-bottom: 5px; }
         h3 { color: #555; margin-top: 20px; }
         p, li { color: #555; font-size: 1.05em; }
-        table { border-collapse: collapse; width: 100%; margin: 15px 0; font-size: 1em; }
-        th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; vertical-align: top; color: #555; }
-        th { background-color: #f5f0ff; color: #333; }
-        code { background-color: #f5f5f5; padding: 2px 5px; border-radius: 4px; font-size: 0.95em; }
         .disclaimer-box { background-color: #fff3cd; border: 1px solid #ffeeba; padding: 15px; border-radius: 8px; margin: 20px 0; }
         .footer { margin-top: 50px; font-size: 0.9em; color: #777; border-top: 1px solid #eee; padding-top: 20px; text-align: center; }
-        ul, ol { padding-left: 20px; }
+        ul { padding-left: 20px; }
     </style>
 </head>
 <body>
-    <h1>YaaraPay Privacy Policy</h1>
-    <p><strong>Last Updated:</strong> November 18, 2026<br>
-    <strong>Contact:</strong> muneebshahxad.dev@gmail.com</p>
+    <h1>Privacy Policy</h1>
+    <p><strong>Version:</strong> 1.0.2<br><strong>Last Updated:</strong> May 2024 / Latest Release</p>
 
-    <h2>Overview</h2>
-    <p>YaaraPay ("we", "our", "us") is a utility tool for live streamers that monitors bank notification alerts and triggers on-stream overlays via StreamElements. We take your privacy seriously and this policy explains what data we collect, how we use it, and your rights.</p>
+    <p>YaaraPay (“we,” “us,” or “our”) respects your privacy and is committed to protecting the personal data we process. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use the YaaraPay mobile application (the “App”).</p>
 
     <div class="disclaimer-box">
-        <h2>IMPORTANT: FINANCIAL SERVICES DISCLAIMER</h2>
+        <h2>1. IMPORTANT: FINANCIAL SERVICES DISCLAIMER</h2>
         <p>YaaraPay is a <strong>utility tool for live streamers</strong> and content creators.</p>
         <ul>
             <li><strong>Not a Bank:</strong> YaaraPay is NOT a bank, financial institution, payment processor, or money transmitter.</li>
@@ -38,141 +31,50 @@
         </ul>
     </div>
 
-    <h2>Data We Collect</h2>
+    <h2>2. INFORMATION COLLECTION AND USE</h2>
+    <p>To provide its core functionality, YaaraPay accesses and processes the following data:</p>
 
-    <h3>1. Local-Only Data (Never Leaves Your Device Unless You Enable Backup)</h3>
-    <table>
-        <tr><th>Data Type</th><th>Purpose</th><th>Storage</th></tr>
-        <tr><td><strong>JWT Token</strong></td><td>Authenticate with StreamElements API</td><td>EncryptedSharedPreferences (AES-256)</td></tr>
-        <tr><td><strong>Account ID</strong></td><td>Identify your StreamElements channel</td><td>EncryptedSharedPreferences (AES-256)</td></tr>
-        <tr><td><strong>Alert Templates</strong></td><td>Customize overlay text</td><td>EncryptedSharedPreferences</td></tr>
-        <tr><td><strong>Bank Preferences</strong></td><td>Enable/disable bank listeners</td><td>EncryptedSharedPreferences</td></tr>
-        <tr><td><strong>Alert History</strong></td><td>Display recent alerts in-app</td><td>Room Database (local)</td></tr>
-        <tr><td><strong>Min Amount Filter</strong></td><td>Filter small alerts</td><td>EncryptedSharedPreferences</td></tr>
-    </table>
-
-    <h3>2. Google Drive Backup (Optional, User-Controlled)</h3>
-    <p>If you <strong>sign in with Google</strong> and <strong>grant Drive permission</strong>, we back up the above data to <strong>your personal Google Drive appDataFolder</strong>:</p>
+    <h3>A. Notification Data (Sensitive Access)</h3>
+    <p>The App uses the <strong>Android Notification Listener Service</strong> to detect payment alerts from specific banking and financial applications you have enabled in the settings.</p>
     <ul>
-        <li>Only you can access this folder</li>
-        <li>We cannot see or access other files in your Drive</li>
-        <li>You can revoke permission anytime in Google Account settings</li>
-        <li>Backups are encrypted in transit (HTTPS) and at rest (Google's encryption)</li>
+        <li><strong>Banks and wallets are OFF by default — you choose which ones YaaraPay listens to.</strong></li>
+        <li><strong>Data Processed:</strong> Transaction amount, sender name, and the name of the banking app.</li>
+        <li><strong>Purpose:</strong> This data is used solely to extract this information and transmit it to your configured <strong>StreamElements</strong> account to trigger a visual overlay on your livestream.</li>
+        <li><strong>Retention:</strong> This data is stored <strong>locally on your device</strong> in a private database. It is NOT uploaded to our servers.</li>
+        <li><strong>YaaraPay does NOT read your personal SMS, chats, or other notifications, and does NOT read, store or share your bank passwords, PINs, OTPs or full account details.</strong></li>
     </ul>
 
-    <h3>3. Firebase / Firestore (Minimal, Pro Status Only)</h3>
-    <table>
-        <tr><th>Data</th><th>Purpose</th><th>Who Writes</th></tr>
-        <tr><td><code>isPro</code> (boolean)</td><td>Verify Pro subscription status</td><td><strong>Server only</strong> (via Play Billing verification)</td></tr>
-        <tr><td><code>proPlan</code> (string)</td><td>Plan identifier (1, 3, 6 or 12 months)</td><td><strong>Server only</strong></td></tr>
-        <tr><td><code>proExpiry</code> (timestamp)</td><td>Subscription expiry date</td><td><strong>Server only</strong></td></tr>
-        <tr><td><code>alertsUsedThisMonth</code></td><td>Usage tracking for limits</td><td><strong>Server only</strong></td></tr>
-    </table>
-    <p><strong>We NEVER store in Firestore:</strong></p>
-    <ul>
-        <li>JWT Tokens</li>
-        <li>Account IDs</li>
-        <li>Alert content (sender, amount, message)</li>
-        <li>Raw notification data</li>
-        <li>Any personally identifiable information beyond your Firebase UID</li>
-    </ul>
+    <h3>B. Device Information & Analytics</h3>
+    <p>We collect anonymous usage data only (app version, device model, Android version, which screens you visit). No personal identifiers and no notification content are included.</p>
 
-    <h3>4. Analytics (Anonymous)</h3>
-    <ul>
-        <li>App version, device model, Android version</li>
-        <li>Feature usage (which screens visited)</li>
-        <li><strong>No</strong> personal identifiers, <strong>no</strong> notification content</li>
-    </ul>
+    <h3>C. In-App Purchase Data (Pro Subscription)</h3>
+    <p>Pro is a paid subscription (1, 3, 6 or 12 months). It removes ads and unlocks all banks and unlimited alerts. Your subscription is managed by Google Play — we do not see or store your payment card details.</p>
 
-    <h2>How We Use Your Data</h2>
+    <h2>3. THIRD-PARTY DATA SHARING</h2>
+    <p>We do NOT sell, share or send your payment data to any third party for advertising or marketing, except: StreamElements (only the alert itself: amount, sender and bank, as you configured it), Google Play Billing (only to verify your Pro subscription), Firebase Auth (only to link your Google account), and your own Google Drive (only if you enable backup).</p>
     <ol>
-        <li><strong>Core Functionality:</strong> JWT + Account ID &rarr; StreamElements API &rarr; Trigger overlays</li>
-        <li><strong>Pro Verification:</strong> Firestore <code>isPro</code> checked on app start &rarr; Unlock features</li>
-        <li><strong>Backup/Restore:</strong> If enabled &rarr; Save/load from your Google Drive</li>
-        <li><strong>Improvements:</strong> Anonymous analytics &rarr; Prioritize features, fix crashes</li>
+        <li><strong>StreamElements:</strong> Encrypted details are sent directly to your unique StreamElements JWT endpoint via HTTPS.</li>
+        <li><strong>Google Play Billing:</strong> Purchase token, order ID to verify Pro subscription.</li>
+        <li><strong>Firebase Auth:</strong> Google ID token during sign-in to link Google account to Firebase UID.</li>
+        <li><strong>Google Drive (your account):</strong> Encrypted backup file if enabled.</li>
     </ol>
 
-    <h2>Data Sharing</h2>
-    <table>
-        <tr><th>Recipient</th><th>Data Shared</th><th>Purpose</th></tr>
-        <tr><td><strong>StreamElements API</strong></td><td>JWT, Account ID (in API headers)</td><td>Trigger alerts on your stream</td></tr>
-        <tr><td><strong>Google Play Billing</strong></td><td>Purchase token, order ID</td><td>Verify Pro subscription</td></tr>
-        <tr><td><strong>Firebase Auth</strong></td><td>Google ID token (during sign-in)</td><td>Link Google account to Firebase UID</td></tr>
-        <tr><td><strong>Google Drive (your account)</strong></td><td>Encrypted backup file</td><td>Your private backup only</td></tr>
-    </table>
-    <p><strong>We do NOT sell, rent, or share your data with third parties</strong> for advertising, marketing, or any other purpose.</p>
+    <h2>4. NO AFFILIATION</h2>
+    <p>YaaraPay is not affiliated with, endorsed by, or connected to StreamElements, JazzCash, Easypaisa, SadaPay, NayaPay, or any bank. All trademarks belong to their respective owners.</p>
 
-    <h2>Your Rights &amp; Controls</h2>
-    <table>
-        <tr><th>Action</th><th>How</th></tr>
-        <tr><td><strong>Delete local data</strong></td><td>Settings &rarr; "Clear All Alert History" or uninstall app</td></tr>
-        <tr><td><strong>Revoke Drive backup</strong></td><td>Google Account &rarr; Security &rarr; Third-party apps &rarr; Remove YaaraPay</td></tr>
-        <tr><td><strong>Unlink Google account</strong></td><td>Settings &rarr; Account &amp; PRO &rarr; Unlink</td></tr>
-        <tr><td><strong>Delete Firestore data</strong></td><td>Contact us (muneebshahxad.dev@gmail.com) with your Firebase UID</td></tr>
-        <tr><td><strong>Opt out of analytics</strong></td><td>Not collected if you disable "Usage &amp; Diagnostics" in Android settings</td></tr>
-    </table>
+    <h2>5. DATA SECURITY</h2>
+    <p>We use industry-standard security measures (Secure HTTPS and encrypted local storage) to protect your data. Your alert history remains exclusively on your phone.</p>
 
-    <h2>Data Retention</h2>
-    <table>
-        <tr><th>Data</th><th>Retention</th></tr>
-        <tr><td>Local (JWT, alerts, settings)</td><td>Until you delete or uninstall</td></tr>
-        <tr><td>Drive backup</td><td>Until you delete from Drive or revoke access</td></tr>
-        <tr><td>Firestore Pro status</td><td>Until subscription expires + 90 days</td></tr>
-    </table>
+    <h2>6. USER CONTROLS AND DELETION</h2>
+    <p>You can delete all processed alert history via the "Clear All Alert History" button in Settings. Uninstalling the App will also remove all locally stored data.</p>
 
-    <h2>Children's Privacy</h2>
-    <p>YaaraPay is not directed at children under 13 (or 16 in EU/UK). We do not knowingly collect data from children. If you believe a child has provided data, contact us for immediate deletion.</p>
-
-    <h2>Security</h2>
-    <ul>
-        <li><strong>EncryptedSharedPreferences</strong> (AES-256-GCM) for all sensitive local data</li>
-        <li><strong>HTTPS/TLS 1.2+</strong> for all network requests</li>
-        <li><strong>Certificate pinning</strong> for StreamElements API</li>
-        <li><strong>No rooted device detection</strong> (we trust Android's sandbox)</li>
-    </ul>
-
-    <h2>International Transfers</h2>
-    <p>Your data may be processed in:</p>
-    <ul>
-        <li><strong>Google Cloud (Firebase/Firestore)</strong> — Multiple regions, EU/US/Asia</li>
-        <li><strong>Google Drive</strong> — Your selected region</li>
-        <li><strong>StreamElements</strong> — Their infrastructure regions</li>
-    </ul>
-    <p>All transfers use Standard Contractual Clauses or Adequacy Decisions per GDPR.</p>
-
-    <h2>Changes to This Policy</h2>
-    <p>We will notify you of material changes via:</p>
-    <ul>
-        <li>In-app banner</li>
-        <li>Updated "Last Updated" date above</li>
-        <li>Play Store "What's New"</li>
-    </ul>
-    <p>Continued use after changes constitutes acceptance.</p>
-
-    <h2>Legal Basis (GDPR)</h2>
-    <table>
-        <tr><th>Processing</th><th>Lawful Basis</th></tr>
-        <tr><td>Core functionality (alerts)</td><td>Contract performance (ToS)</td></tr>
-        <tr><td>Pro verification</td><td>Legitimate interest (fraud prevention)</td></tr>
-        <tr><td>Drive backup</td><td>Explicit consent (opt-in)</td></tr>
-        <tr><td>Analytics</td><td>Legitimate interest (improvement)</td></tr>
-    </table>
-
-    <h2>Contact</h2>
+    <h2>7. CONTACT US</h2>
+    <p>If you have any questions or concerns regarding this Privacy Policy, please contact the developer:</p>
     <p>
-        <strong>Data Protection Officer:</strong> MuneebShahxad<br>
+        <strong>Developer:</strong> MuneebShahxad<br>
         <strong>Email:</strong> muneebshahxad.dev@gmail.com<br>
-        <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/moneebshahxad/">https://www.linkedin.com/in/moneebshahxad/</a><br>
-        <strong>Address:</strong> Islamabad, Pakistan
+        <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/moneebshahxad/" target="_blank" rel="noopener noreferrer">https://www.linkedin.com/in/moneebshahxad/</a>
     </p>
-    <p>You have the right to lodge a complaint with your local data protection authority.</p>
-
-    <h2>Third-Party Links</h2>
-    <ul>
-        <li><a href="https://streamelements.com/privacy">StreamElements Privacy Policy</a></li>
-        <li><a href="https://policies.google.com/privacy">Google Privacy Policy</a></li>
-        <li><a href="https://firebase.google.com/support/privacy">Firebase Privacy Policy</a></li>
-    </ul>
 
     <div class="footer">
         <p>&copy; 2026 YaaraPay. All rights reserved.</p>
