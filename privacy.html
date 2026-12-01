@@ -22,9 +22,7 @@
 </head>
 <body>
     <h1>YaaraPay Privacy Policy</h1>
-    <p><strong>Version:</strong> 1.0.0<br>
-    <strong>Last Updated:</strong> December 1, 2026<br>
-    <strong>Contact:</strong> muneebshahxad.dev@gmail.com</p>
+       <p><strong>Last Updated:</strong> December 1, 2026</p>
 
     <h2>Overview</h2>
     <p>YaaraPay ("we", "our", "us") is a utility tool for live streamers that monitors bank notification alerts and triggers on-stream overlays via StreamElements. The app is free to download. The Free version shows ads and includes JazzCash, Easypaisa and NayaPay only. The Pro version is a paid subscription (1, 3, 6 or 12 months) with no ads, all 18 banks and wallets, and SadaPay custom messages that can appear on your livestream like a Super Chat. We take your privacy seriously and this policy explains what data we collect, how we use it, and your rights.</p>
@@ -62,20 +60,14 @@
     </ul>
 
     <h3>3. Firebase / Firestore (Minimal, Pro Status Only)</h3>
-    <table>
-        <tr><th>Data</th><th>Purpose</th><th>Who Writes</th></tr>
-        <tr><td><code>isPro</code> (boolean)</td><td>Verify Pro subscription status</td><td><strong>Server only</strong> (via Play Billing verification)</td></tr>
-        <tr><td><code>proPlan</code> (string)</td><td>Plan identifier (1, 3, 6 or 12 months)</td><td><strong>Server only</strong></td></tr>
-        <tr><td><code>proExpiry</code> (timestamp)</td><td>Subscription expiry date</td><td><strong>Server only</strong></td></tr>
-        <tr><td><code>alertsUsedThisMonth</code></td><td>Usage tracking for limits</td><td><strong>Server only</strong></td></tr>
-    </table>
+    <p>Your Pro subscription status is stored in Firebase — only whether you have Pro, which plan you chose (1, 3, 6 or 12 months), and when it expires. Only our server can write this.</p>p>
     <p><strong>We NEVER store in Firestore:</strong></p>
     <ul>
         <li>JWT Tokens</li>
         <li>Account IDs</li>
         <li>Alert content (sender, amount, message)</li>
         <li>Raw notification data</li>
-        <li>Any personally identifiable information beyond your Firebase UID</li>
+        <li>Any personally identifiable information</li>
     </ul>
 
     <h3>4. Analytics (Anonymous)</h3>
@@ -96,7 +88,7 @@
     <h2>How We Use Your Data</h2>
     <ol>
         <li><strong>Core Functionality:</strong> JWT + Account ID &rarr; StreamElements API &rarr; Trigger overlays</li>
-        <li><strong>Pro Verification:</strong> Firestore <code>isPro</code> checked on app start &rarr; Unlock features</li>
+        <li><strong>Pro Verification:</strong> Pro status checked on app start &rarr; Unlock features</li>
         <li><strong>Backup/Restore:</strong> If enabled &rarr; Save/load from your Google Drive</li>
         <li><strong>Improvements:</strong> Anonymous analytics &rarr; Prioritize features, fix crashes</li>
     </ol>
@@ -106,7 +98,7 @@
         <tr><th>Recipient</th><th>Data Shared</th><th>Purpose</th></tr>
         <tr><td><strong>StreamElements API</strong></td><td>JWT, Account ID (in API headers)</td><td>Trigger alerts on your stream</td></tr>
         <tr><td><strong>Google Play Billing</strong></td><td>Purchase token, order ID</td><td>Verify Pro subscription</td></tr>
-        <tr><td><strong>Firebase Auth</strong></td><td>Google ID token (during sign-in)</td><td>Link Google account to Firebase UID</td></tr>
+        <tr><td><strong>Firebase Auth</strong></td><td>Google ID token (during sign-in)</td><td>Link Google account to Firebase</td></tr>
         <tr><td><strong>Google Drive (your account)</strong></td><td>Encrypted backup file</td><td>Your private backup only</td></tr>
     </table>
     <p><strong>We do NOT sell, rent, or share your data with third parties</strong> for advertising, marketing, or any other purpose.</p>
@@ -117,7 +109,7 @@
         <tr><td><strong>Delete local data</strong></td><td>Settings &rarr; "Clear All Alert History" or uninstall app</td></tr>
         <tr><td><strong>Revoke Drive backup</strong></td><td>Google Account &rarr; Security &rarr; Third-party apps &rarr; Remove YaaraPay</td></tr>
         <tr><td><strong>Unlink Google account</strong></td><td>Settings &rarr; Account &amp; PRO &rarr; Unlink</td></tr>
-        <tr><td><strong>Delete Firestore data</strong></td><td>Contact us (muneebshahxad.dev@gmail.com) with your Firebase UID</td></tr>
+        <tr><td><strong>Delete Firestore data</strong></td><td>Contact us at muneebshahxad.dev@gmail.com from your linked Google account email</td></tr>
         <tr><td><strong>Opt out of analytics</strong></td><td>Not collected if you disable "Usage &amp; Diagnostics" in Android settings</td></tr>
     </table>
 
