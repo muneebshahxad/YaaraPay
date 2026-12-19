@@ -51,14 +51,15 @@
     </table>
 
     <h3>2. Google Drive Backup (Optional, User-Controlled)</h3>
-    <p>YaaraPay has <strong>no Google sign-in and no YaaraPay account</strong>. You set the app up only with your own <strong>StreamElements JWT token and Account ID</strong> &mdash; that is the only way in, and no Google account is needed to use the app.</p>
-    <p>After setup, you may <strong>optionally link a Google account in Settings</strong>, solely to save and restore your backup. If you do this and <strong>grant Drive permission</strong>, the app backs up the above data to <strong>your personal Google Drive appDataFolder</strong>. On a new phone, linking the same Google account restores that backup:</p>
+    <p>YaaraPay has <strong>no YaaraPay account, and new users cannot start with Google</strong>. First-time setup is only your own <strong>StreamElements JWT token and Account ID</strong> &mdash; that is the only way in the first time, and no Google account is needed to use the app.</p>
+    <p>After setup, you may <strong>optionally link a Google account in Settings</strong> so your app data backup &mdash; including your JWT token and Account ID &mdash; is saved on <strong>your own personal Google Drive</strong>. If you do this and <strong>grant Drive permission</strong>, the app backs up the above data to <strong>your personal Google Drive appDataFolder</strong>:</p>
     <ul>
         <li>Only you can access this folder</li>
         <li>We cannot see or access other files in your Drive</li>
         <li>You can revoke permission anytime in Google Account settings</li>
         <li>Backups are encrypted in transit (HTTPS) and at rest (Google's encryption)</li>
     </ul>
+    <p>Later, if you are an <strong>existing user and you change your phone</strong>, you can sign in with that <strong>same Google email</strong> &mdash; the one where your backup is saved &mdash; to restore your backup and get back into the app. This Google option is only for existing users with a saved backup; it is not a way for new users to start.</p>
 
     <h3>3. Firebase / Firestore (Minimal, Pro Status Only)</h3>
     <p>When you subscribe to Pro through Google Play, the app sends your Google Play purchase token to our verification server (a Cloudflare Worker), which checks it directly with Google Play. The purchase token is used only for this verification and is not stored in Firestore. Your Pro subscription status is then stored in Firebase — only whether you have Pro, which plan you chose (1, 3, 6 or 12 months), and when it expires. Only our server can write this.</p>
@@ -98,7 +99,7 @@
         <tr><td><strong>StreamElements API</strong></td><td>JWT, Account ID (in API headers), alert amount and sender name, plus the SadaPay custom message if you enable SadaPay (Pro only)</td><td>Trigger alerts on your stream</td></tr>
         <tr><td><strong>Google Play Billing</strong></td><td>Purchase token, order ID</td><td>Verify Pro subscription</td></tr>
         <tr><td><strong>Cloudflare (our verification server)</strong></td><td>Google Play purchase token</td><td>Verify your Pro subscription with Google Play; the token is not stored in Firestore</td></tr>
-        <tr><td><strong>Firebase Auth</strong></td><td>Google ID token (only when you optionally link a Google account in Settings for backup)</td><td>Link that Google account for backup and restore</td></tr>
+        <tr><td><strong>Firebase Auth</strong></td><td>Google ID token (only when you optionally link a Google account in Settings for backup, or an existing user signs in with that same Google email to restore a saved backup)</td><td>Link that Google account for backup and restore</td></tr>
         <tr><td><strong>Google Drive (your account)</strong></td><td>Encrypted backup file</td><td>Your private backup only</td></tr>
     </table>
     <p><strong>We do NOT sell, rent, or share your data with third parties</strong> for advertising, marketing, or any other purpose.</p>
